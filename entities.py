@@ -19,6 +19,10 @@ class Task:
         self.assigned_at = assigned_at
         self.completed_at = completed_at
 
+    def __str__(self):
+        return f'Task id is {self.id}, its load node is {self.load_node}, its unload node is {self.unload_node}, \
+        it was created at {self.created_at}, its priority is {self.priority}, it was assigned at {self.assigned_at}, and completed at {self.completed_at}'
+
 
 class Truck:
     def __init__(self, id: int, current_node: str, status: TruckStatus = TruckStatus.IDLE, current_task: Task | None = None,
@@ -27,9 +31,13 @@ class Truck:
         self.current_node = current_node
         self.status = status
         self.current_task = current_task
-        self.route = route
+        self.route = route if route is not None else []
         self.busy_until = busy_until
         self.total_idle_ticks = total_idle_ticks
+
+    def __str__(self):
+        return f'Truck id is {self.id}, its current node is {self.current_node}, its status is {self.status}, \
+        its current task is {self.current_task}, its route is {self.route}, it will be busy until {self.busy_until}, and its total idle ticks {self.total_idle_ticks}'
 
     def assign_task(self, task, route, current_tick):
         self.status = TruckStatus.TO_LOAD
@@ -62,4 +70,5 @@ class Truck:
         elif self.status == TruckStatus.UNLOADING:
             if current_tick >= self.busy_until:
                 self.status = TruckStatus.IDLE
-        return True
+                return True
+        return False

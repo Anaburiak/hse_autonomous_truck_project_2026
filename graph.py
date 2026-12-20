@@ -2,8 +2,7 @@ import matplotlib.pyplot as plt
 import networkx as nx
 
 class QuarryGraph:
-    def __init__(self, G, type: tuple = ('load', 'unload', 'junction'), weight: int = 1):
-        self.G = G
+    def __init__(self, type: tuple = ('load', 'unload', 'junction'), weight: int = 1):
         self.type = type
         self.weight = weight
 
@@ -37,8 +36,8 @@ class QuarryGraph:
                 ('Погрузка_2', 'Сегмент_7', {"weight":2}),
                 ('Сегмент_7', 'Погрузка_1', {"weight":2}),
                 ('Погрузка_1', 'Сегмент_6', {"weight":2}),
-                ('Сегмент_6', 'Рагрузка_2', {"weight":2}),
-                ('Рагрузка_2', 'Сегмент_8', {"weight":2}),
+                ('Сегмент_6', 'Разгрузка_2', {"weight":2}),
+                ('Разгрузка_2', 'Сегмент_8', {"weight":2}),
                 ('Сегмент_8', 'Погрузка_2', {"weight":2})
                 ])
 
