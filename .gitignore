@@ -1,0 +1,38 @@
+# Local credentials
+.env
+.env.*
+*.env
+*.env.*
+!/.env.example
+*.key
+*.pem
+secrets/
+.secrets/
+
+# Python environments, bytecode and checks
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+*.exe
+*.log
+
+# Local tools and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+/playwright-report/
+/test-results/
