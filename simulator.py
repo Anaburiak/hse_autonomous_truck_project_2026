@@ -3,8 +3,8 @@ from entities import Truck, Task, TruckStatus
 from router import Router
 
 class Simulator:
-    def __init__(self, router: Router, trucks: list[Truck], pending_tasks: list[Task], completed_tasks: list[Task], 
-                 current_tick: int = 0, verbose: bool = False, strategy: str = 'fifo', 
+    def __init__(self, router: Router, trucks: list[Truck], pending_tasks: list[Task], completed_tasks: list[Task],
+                 current_tick: int = 0, verbose: bool = False, strategy: str = 'fifo',
                  weights: tuple[float, float, float, float] = (0.5, 0.2, 0.3, 0.2)):
         self.router = router
         self.trucks = trucks
@@ -34,10 +34,10 @@ class Simulator:
             truck.assign_task(task, route, self.current_tick)
             if self.verbose:
                 print(f'[Tick {self.current_tick}] Truck {truck.id} assigned Task {task.id} -> route {route}')
-                
+
     def run_tick(self):
-        """В Simulator.run_tick() проверяй: если truck.status in (TruckStatus.TO_LOAD, 
-        TruckStatus.TO_UNLOAD) и not truck.route, значит find_path не нашёл путь — попробуй вызвать 
+        """В Simulator.run_tick() проверяй: если truck.status in (TruckStatus.TO_LOAD,
+        TruckStatus.TO_UNLOAD) и not truck.route, значит find_path не нашёл путь — попробуй вызвать
         find_path повторно на следующем тике (или увеличь лимит if g > 100: до 200)."""
         self.dispatch_tasks()
         for truck in self.trucks:

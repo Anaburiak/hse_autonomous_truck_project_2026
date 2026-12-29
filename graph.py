@@ -43,4 +43,3 @@ class QuarryGraph:
 
     def get_shortest_path(self, start, end):
         return nx.shortest_path(self.G, start, end, weight='weight')
-

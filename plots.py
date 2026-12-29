@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 
 df = pd.read_csv('experiment_results.csv')
 grouped = df.groupby(['n_trucks', 'strategy']).mean(numeric_only=True)
-labels = {'last_tick': 'Общее время выполнения (тики)', 'avg_exec_time': "Среднее время выполнения (тики)", 
+labels = {'last_tick': 'Общее время выполнения (тики)', 'avg_exec_time': "Среднее время выполнения (тики)",
           'avg_wait_time': "Среднее время ожидания назначения задачи (тики)", 'avg_idle': "Среднее время простоя (тики)"}
 for metric in ['last tick', 'avg_exec_time', 'avg_wait_time', 'avg_idle']:
     ax = grouped[metric].unstack().plot(kind='bar', rot=0)
@@ -28,7 +28,7 @@ for metric in ['last tick', 'avg_exec_time', 'avg_wait_time', 'avg_idle']:
 
 """Сгруппировать данные по ['n_trucks', 'strategy'] и взять среднее (.mean(numeric_only=True)).
 
-Построить 3 графика (подсказка: для сравнения стратегий при разном числе машин удобно использовать pivot или unstack() 
+Построить 3 графика (подсказка: для сравнения стратегий при разном числе машин удобно использовать pivot или unstack()
 + .plot(kind='bar')):
 
 last tick (общее время работы парка);

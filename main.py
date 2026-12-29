@@ -1,4 +1,4 @@
-from simulator import Simulator 
+from simulator import Simulator
 from entities import Truck, Task
 from graph import *
 import matplotlib.pyplot as plt

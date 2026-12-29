@@ -2,7 +2,7 @@ from graph import QuarryGraph
 from router import Router
 from simulator import Simulator
 from entities import Truck
-from main import generate_tasks 
+from main import generate_tasks
 import pandas as pd
 
 results = []
@@ -37,7 +37,7 @@ for n_trucks in truck_counts:
             makespan = sim.current_tick
             for tr in sim.trucks:
                 avg_idle.append(tr.total_idle_ticks)
-                
+
             results.append({'n_trucks': n_trucks,
                     'seed': seed,
                     'strategy': strategy,
@@ -50,4 +50,3 @@ for n_trucks in truck_counts:
 df = pd.DataFrame(results)
 df.to_csv('experiment_results.csv', index=False)
 print(df.groupby(['n_trucks', 'strategy']).mean(numeric_only=True))
-
