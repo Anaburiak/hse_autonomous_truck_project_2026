@@ -48,5 +48,5 @@ for n_trucks in truck_counts:
                     })
 
 df = pd.DataFrame(results)
-df.to_csv('experiment_results.csv', index=False)
+df.to_csv('experiments_results.csv', index=False)
 print(df.groupby(['n_trucks', 'strategy']).mean(numeric_only=True))

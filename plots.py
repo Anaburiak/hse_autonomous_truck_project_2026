@@ -2,7 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 
-df = pd.read_csv('experiment_results.csv')
+df = pd.read_csv('experiments_results.csv')
 grouped = df.groupby(['n_trucks', 'strategy']).mean(numeric_only=True)
 labels = {'last_tick': 'Общее время выполнения (тики)', 'avg_exec_time': "Среднее время выполнения (тики)",
           'avg_wait_time': "Среднее время ожидания назначения задачи (тики)", 'avg_idle': "Среднее время простоя (тики)"}
