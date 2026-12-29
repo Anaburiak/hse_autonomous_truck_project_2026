@@ -28,6 +28,8 @@ dist/
 build/
 *.exe
 *.log
+*.png
+*.csv
 
 # Local tools and operating systems
 .vscode/
